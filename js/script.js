@@ -803,6 +803,7 @@ function openSettings() {
     </div>
     <div class="hero-actions">
       <button type="button" class="secondary-btn" id="toggleSidebarSetting">Toggle Sidebar</button>
+      <a class="secondary-btn" href="https://github.com/akashdiwakar565667-hub/akashdiwakar565667-hub.github.io" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
       <button type="button" class="secondary-btn" id="clearData2">Clear local data</button>
     </div>`;
 
