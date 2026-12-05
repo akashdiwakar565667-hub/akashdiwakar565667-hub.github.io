@@ -1,0 +1,74 @@
+/* ==========================================================
+   CINEMORA — Scroll animation enhancement
+   Additive styles only. Existing site styles remain in charge.
+   ========================================================== */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 86px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .movie-card {
+    transform-style: preserve-3d;
+    will-change: transform;
+    transition:
+      transform 280ms cubic-bezier(.2,.75,.25,1),
+      filter 280ms ease;
+  }
+
+  .movie-card:hover {
+    transform: translateY(-7px) rotateX(1.5deg);
+    filter: drop-shadow(0 16px 26px rgba(0, 0, 0, .24));
+  }
+
+  .movie-card .poster {
+    transition: transform 500ms cubic-bezier(.2,.75,.25,1);
+    backface-visibility: hidden;
+  }
+
+  .movie-card:hover .poster {
+    transform: scale(1.045);
+  }
+
+  .content-section .section-title h3 {
+    text-wrap: balance;
+  }
+
+  .hero-bg {
+    will-change: transform;
+  }
+
+  .cinemora-counter-pop {
+    animation: cinemoraCounterPop 420ms cubic-bezier(.2,.8,.2,1);
+  }
+
+  @keyframes cinemoraCounterPop {
+    0% { transform: scale(.82); }
+    65% { transform: scale(1.14); }
+    100% { transform: scale(1); }
+  }
+}
+
+/* A subtle scroll progress line; purely decorative and pointer-safe. */
+#cinemoraScrollProgress {
+  position: fixed;
+  z-index: 1000;
+  inset: 0 auto auto 0;
+  width: 0;
+  height: 3px;
+  pointer-events: none;
+  background: linear-gradient(90deg, #9a7cff, #4e8dff, #69d4ff);
+  box-shadow: 0 0 14px rgba(126, 104, 255, .55);
+  transform-origin: left center;
+}
+
+/* Respect the operating system's reduced-motion preference. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .movie-card,
+  .movie-card .poster {
+    transition: none !important;
+    transform: none !important;
+  }
+}
