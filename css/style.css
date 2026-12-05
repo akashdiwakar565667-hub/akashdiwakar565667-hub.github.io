@@ -2143,3 +2143,257 @@ button,
     -webkit-backdrop-filter: blur(24px);
   }
 }
+/* ======================================
+   CINEMORA - FLOATING NEON GLASS SIDEBAR
+====================================== */
+
+.app-sidebar {
+  position: fixed;
+  z-index: 100;
+  left: 18px;
+  top: 92px;
+  bottom: 18px;
+  width: 76px;
+  padding: 20px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  overflow: hidden;
+
+  background: linear-gradient(
+    145deg,
+    rgba(35, 23, 59, .76),
+    rgba(12, 10, 27, .78)
+  );
+
+  border: 1px solid rgba(204, 164, 255, .22);
+  border-radius: 25px;
+
+  backdrop-filter: blur(35px) saturate(170%);
+  -webkit-backdrop-filter: blur(35px) saturate(170%);
+
+  box-shadow:
+    inset 0 1px rgba(255,255,255,.16),
+    0 20px 60px rgba(0,0,0,.4),
+    0 0 35px rgba(139,72,255,.12);
+
+  transition: width .35s cubic-bezier(.2,.8,.2,1);
+}
+
+.app-sidebar:hover {
+  width: 235px;
+  border-color: rgba(190,135,255,.48);
+  box-shadow:
+    inset 0 1px rgba(255,255,255,.2),
+    0 25px 70px rgba(0,0,0,.5),
+    0 0 45px rgba(139,72,255,.22);
+}
+
+/* LOGO */
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 42px;
+  padding-left: 4px;
+  white-space: nowrap;
+}
+
+.sidebar-logo {
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  font-size: 21px;
+  font-weight: 900;
+  color: white;
+
+  background: linear-gradient(
+    135deg,
+    #d18aff,
+    #884aff,
+    #5547ff
+  );
+
+  box-shadow: 0 0 25px rgba(156,92,255,.5);
+}
+
+.sidebar-caption {
+  color: #807397;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  padding-left: 13px;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity .2s;
+}
+
+.app-sidebar:hover .sidebar-caption {
+  opacity: 1;
+}
+
+/* NAVIGATION */
+
+.sidebar-navigation {
+  display: grid;
+  gap: 9px;
+}
+
+.sidebar-link {
+  width: 100%;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 12px;
+  border-radius: 15px;
+  border: 1px solid transparent;
+
+  background: transparent;
+  color: #aaa0c0;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+  white-space: nowrap;
+
+  transition: .25s ease;
+}
+
+.sidebar-icon {
+  flex-shrink: 0;
+  width: 27px;
+  text-align: center;
+  font-size: 23px;
+  color: #c2a0ff;
+}
+
+.sidebar-link:hover {
+  color: white;
+  background: rgba(163,103,255,.13);
+  border-color: rgba(190,140,255,.2);
+  box-shadow: 0 0 20px rgba(155,92,255,.12);
+}
+
+.sidebar-link.active {
+  color: white;
+  background: linear-gradient(
+    110deg,
+    rgba(156,92,255,.32),
+    rgba(110,65,210,.12)
+  );
+
+  border-color: rgba(190,140,255,.38);
+  box-shadow:
+    inset 0 1px rgba(255,255,255,.12),
+    0 0 24px rgba(155,92,255,.16);
+}
+
+.sidebar-link.active .sidebar-icon {
+  color: #e0c1ff;
+  text-shadow: 0 0 15px #b66aff;
+}
+
+/* LABELS */
+
+.sidebar-label {
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: .25s ease;
+  font-size: 12px;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.app-sidebar:hover .sidebar-label {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* BOTTOM */
+
+.sidebar-bottom {
+  margin-top: auto;
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-left: 9px;
+  white-space: nowrap;
+  color: #9e8bbd;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.sidebar-status {
+  flex-shrink: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #b77aff;
+  box-shadow: 0 0 14px #b77aff;
+}
+
+/* PAGE LAYOUT */
+
+.site-header {
+  margin-left: 110px;
+  width: calc(100% - 128px);
+}
+
+main,
+.footer,
+.social-footer {
+  margin-left: 110px;
+}
+
+main {
+  width: calc(100% - 110px);
+}
+
+.content-shell {
+  width: min(1400px, calc(100% - 40px));
+}
+
+/* REMOVE OLD TOP NAVIGATION */
+
+.desktop-nav {
+  display: none !important;
+}
+
+/* MOBILE */
+
+@media (max-width: 760px) {
+  .app-sidebar {
+    display: none;
+  }
+
+  .site-header {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  main,
+  .footer,
+  .social-footer {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .mobile-only {
+    display: inline-grid !important;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .app-sidebar,
+  .sidebar-link,
+  .sidebar-label {
+    transition: none !important;
+  }
+}
