@@ -1938,3 +1938,208 @@ select:focus-visible {
     animation-duration: .01ms !important;
   }
 }
+
+/* ==========================================
+   CINEMORA — ULTRA GLASS NEON EXPERIENCE
+========================================== */
+
+:root {
+  --glass-bg: rgba(255,255,255,.045);
+  --glass-border: rgba(255,255,255,.13);
+  --glass-purple: rgba(155,92,255,.16);
+  --glass-blur: blur(24px);
+}
+
+/* GLOBAL GLASS ATMOSPHERE */
+
+body {
+  background:
+    radial-gradient(ellipse at 15% 15%, rgba(127,55,255,.20), transparent 38%),
+    radial-gradient(ellipse at 85% 45%, rgba(67,72,255,.15), transparent 40%),
+    radial-gradient(ellipse at 50% 100%, rgba(213,55,218,.10), transparent 40%),
+    #080711;
+}
+
+/* GLASS HEADER */
+
+.site-header {
+  background: rgba(12,9,25,.48) !important;
+  backdrop-filter: blur(30px) saturate(160%);
+  -webkit-backdrop-filter: blur(30px) saturate(160%);
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: 0 10px 40px rgba(0,0,0,.2);
+}
+
+/* GLASS BUTTONS */
+
+button,
+.icon-btn,
+.primary-btn,
+.secondary-btn {
+  transition: all .3s ease;
+}
+
+.icon-btn {
+  background: rgba(255,255,255,.045);
+  border: 1px solid rgba(255,255,255,.12);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+}
+
+.icon-btn:hover {
+  background: rgba(155,92,255,.19);
+  border-color: rgba(190,140,255,.55);
+  box-shadow: 0 0 25px rgba(155,92,255,.22);
+}
+
+/* GLASS SEARCH */
+
+.search-box {
+  background: rgba(255,255,255,.045) !important;
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  border: 1px solid rgba(255,255,255,.16) !important;
+  box-shadow:
+    inset 0 1px rgba(255,255,255,.12),
+    0 15px 45px rgba(0,0,0,.2),
+    0 0 25px rgba(155,92,255,.10);
+}
+
+.search-box:focus-within {
+  background: rgba(155,92,255,.09) !important;
+  border-color: rgba(190,140,255,.7) !important;
+}
+
+/* GLASS FILTERS */
+
+.filter-chip {
+  background: rgba(255,255,255,.035);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255,255,255,.12);
+}
+
+.filter-chip.active {
+  background: linear-gradient(
+    135deg,
+    rgba(155,92,255,.30),
+    rgba(236,73,216,.12)
+  );
+  border-color: rgba(190,140,255,.55);
+  box-shadow: 0 0 22px rgba(155,92,255,.16);
+}
+
+/* GLASS MOVIE POSTERS */
+
+.poster-wrap {
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.13);
+  box-shadow:
+    inset 0 1px rgba(255,255,255,.10),
+    0 15px 35px rgba(0,0,0,.30);
+  overflow: hidden;
+}
+
+.movie-card:hover .poster-wrap {
+  border-color: rgba(195,145,255,.7);
+  box-shadow:
+    0 20px 45px rgba(0,0,0,.4),
+    0 0 30px rgba(155,92,255,.24);
+}
+
+/* GLASS MODALS */
+
+.modal,
+.drawer,
+.glass-panel {
+  background: rgba(15,11,30,.68) !important;
+  backdrop-filter: blur(35px) saturate(160%);
+  -webkit-backdrop-filter: blur(35px) saturate(160%);
+  border: 1px solid rgba(255,255,255,.15) !important;
+  box-shadow:
+    inset 0 1px rgba(255,255,255,.09),
+    0 30px 90px rgba(0,0,0,.5),
+    0 0 35px rgba(155,92,255,.10);
+}
+
+/* GLASS MOBILE MENU */
+
+.mobile-menu {
+  background: rgba(15,10,29,.76) !important;
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border: 1px solid rgba(255,255,255,.15);
+}
+
+/* GLASS SUGGESTIONS */
+
+.suggestions {
+  background: rgba(16,12,31,.82) !important;
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 1px solid rgba(255,255,255,.14);
+  box-shadow: 0 20px 60px rgba(0,0,0,.4);
+}
+
+/* GLASS TOAST */
+
+.toast {
+  background: rgba(19,13,35,.78) !important;
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border: 1px solid rgba(255,255,255,.14);
+}
+
+/* PREMIUM FOOTER */
+
+.footer,
+.social-footer {
+  background: rgba(255,255,255,.018);
+  border-top: 1px solid rgba(255,255,255,.10);
+}
+
+/* NEON TEXT */
+
+.brand,
+.section-heading h2 {
+  text-shadow: 0 0 25px rgba(155,92,255,.18);
+}
+
+/* FLOATING GLASS HOVER */
+
+.movie-card {
+  transition: transform .35s ease, filter .35s ease;
+}
+
+.movie-card:hover {
+  filter: brightness(1.08);
+}
+
+/* GLASS SCROLLBAR */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #090713;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(#a45cff,#6338d9);
+  border-radius: 20px;
+}
+
+/* MOBILE GLASS OPTIMIZATION */
+
+@media(max-width:650px) {
+  .site-header {
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+  }
+
+  .modal,
+  .drawer {
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+  }
+}
