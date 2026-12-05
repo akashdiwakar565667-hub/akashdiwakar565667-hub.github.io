@@ -1,226 +1,248 @@
-/* ==========================================================
-   CINEMORA — Scroll animation enhancement
-   Does not replace or edit the existing application script.
-   ========================================================== */
+
 (() => {
   "use strict";
 
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const root = document.documentElement;
+  // Avoid initializing twice
+  if (window.cinemoraAnimationsLoaded) return;
+  window.cinemoraAnimationsLoaded = true;
 
-  // Small visual progress indicator.
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  // Add animation styles
+  const style = document.createElement("style");
+  style.textContent = `
+    html {
+      scroll-behavior: smooth;
+    }
+
+    #cinemora-scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, #8b5cf6, #ec4899);
+      transform: scaleX(0);
+      transform-origin: left;
+      z-index: 99999;
+      pointer-events: none;
+    }
+
+    .cinemora-reveal {
+      opacity: 0;
+      transform: translateY(35px);
+      transition:
+        opacity 0.7s ease,
+        transform 0.7s cubic-bezier(.2,.7,.2,1);
+    }
+
+    .cinemora-reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .movie-card {
+      transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease;
+      will-change: transform;
+    }
+
+    .movie-card:hover {
+      box-shadow: 0 15px 35px rgba(0,0,0,0.28);
+    }
+
+    .hero-bg {
+      will-change: transform;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      .cinemora-reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  `;
+  document.head.appendChild(style);
+
+  // Scroll progress bar
   const progress = document.createElement("div");
-  progress.id = "cinemoraScrollProgress";
-  progress.setAttribute("aria-hidden", "true");
+  progress.id = "cinemora-scroll-progress";
   document.body.appendChild(progress);
 
-  const updateProgress = () => {
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    const ratio = max > 0 ? window.scrollY / max : 0;
-    progress.style.width = `${Math.max(0, Math.min(1, ratio)) * 100}%`;
-  };
-  window.addEventListener("scroll", updateProgress, { passive: true });
+  function updateProgress() {
+    const scrollable =
+      document.documentElement.scrollHeight - window.innerHeight;
+
+    const amount = scrollable > 0
+      ? window.scrollY / scrollable
+      : 0;
+
+    progress.style.transform =
+      `scaleX(${Math.min(1, Math.max(0, amount))})`;
+  }
+
+  window.addEventListener("scroll", updateProgress, {
+    passive: true
+  });
+
   window.addEventListener("resize", updateProgress);
   updateProgress();
 
-  if (reducedMotion) return;
+  if (reduceMotion) return;
 
-  const hasGSAP = typeof window.gsap !== "undefined";
-  const seen = new WeakSet();
+  // Elements that appear while scrolling
+  const revealSelectors = [
+    ".section-heading",
+    ".search-area",
+    ".filter-row",
+    ".sort-row",
+    ".content-section",
+    ".footer",
+    ".social-footer",
+    "#sections > *",
+    "#hero .hero-content"
+  ];
 
-  // Graceful fallback if the animation CDN is unavailable.
-  if (!hasGSAP) {
-    const fallbackObserver = new IntersectionObserver((entries, observer) => {
+  const revealObserver = new IntersectionObserver(
+    (entries, observer) => {
       entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("cinemora-in-view");
-        observer.unobserve(entry.target);
-      });
-    }, { threshold: 0.12 });
-
-    const observeFallback = node => {
-      if (node.matches?.(".content-section, .section-heading, .search-area, .footer, .social-footer, .movie-card")) {
-        fallbackObserver.observe(node);
-      }
-      node.querySelectorAll?.(".content-section, .section-heading, .search-area, .footer, .social-footer, .movie-card")
-        .forEach(el => fallbackObserver.observe(el));
-    };
-
-    document.querySelectorAll(".content-section, .section-heading, .search-area, .footer, .social-footer, .movie-card")
-      .forEach(el => fallbackObserver.observe(el));
-
-    new MutationObserver(records => {
-      records.forEach(record => record.addedNodes.forEach(node => {
-        if (node.nodeType === 1) observeFallback(node);
-      }));
-    }).observe(document.body, { childList: true, subtree: true });
-
-    return;
-  }
-
-  const { gsap } = window;
-  const hasScrollTrigger = typeof window.ScrollTrigger !== "undefined";
-  if (hasScrollTrigger) gsap.registerPlugin(window.ScrollTrigger);
-
-  gsap.defaults({ ease: "power3.out", duration: 0.85 });
-
-  function reveal(el, options = {}) {
-    if (!el || seen.has(el)) return;
-    seen.add(el);
-
-    const from = {
-      autoAlpha: 0,
-      y: options.y ?? 28,
-      ...(options.from || {})
-    };
-    const to = {
-      autoAlpha: 1,
-      y: 0,
-      duration: options.duration ?? 0.8,
-      delay: options.delay ?? 0,
-      clearProps: "transform",
-      ...(options.to || {})
-    };
-
-    if (hasScrollTrigger) {
-      gsap.fromTo(el, from, {
-        ...to,
-        scrollTrigger: {
-          trigger: el,
-          start: options.start || "top 88%",
-          once: true
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
         }
       });
-    } else {
-      gsap.fromTo(el, from, to);
+    },
+    {
+      threshold: 0.12,
+      rootMargin: "0px 0px -40px 0px"
     }
+  );
+
+  function addReveal(element) {
+    if (!(element instanceof HTMLElement)) return;
+    if (element.classList.contains("cinemora-reveal")) return;
+
+    element.classList.add("cinemora-reveal");
+    revealObserver.observe(element);
   }
 
-  function animateHero() {
+  function scanReveals(root = document) {
+    revealSelectors.forEach(selector => {
+      if (root.matches?.(selector)) addReveal(root);
+
+      root.querySelectorAll?.(selector).forEach(addReveal);
+    });
+  }
+
+  scanReveals();
+
+  // Observe dynamically added content
+  const contentObserver = new MutationObserver(mutations => {
+    mutations.forEach(mutation => {
+      mutation.addedNodes.forEach(node => {
+        if (node.nodeType === Node.ELEMENT_NODE) {
+          scanReveals(node);
+        }
+      });
+    });
+  });
+
+  contentObserver.observe(document.body, {
+    childList: true,
+    subtree: true
+  });
+
+  // Movie card 3D hover effect (desktop pointer only)
+  const canHover = window.matchMedia(
+    "(hover: hover) and (pointer: fine)"
+  ).matches;
+
+  if (canHover) {
+    document.addEventListener("pointermove", event => {
+      const card = event.target.closest(".movie-card");
+
+      if (!card) return;
+
+      const rect = card.getBoundingClientRect();
+
+      const x = (event.clientX - rect.left) / rect.width;
+      const y = (event.clientY - rect.top) / rect.height;
+
+      const rotateY = (x - 0.5) * 10;
+      const rotateX = (0.5 - y) * 10;
+
+      card.style.transform =
+        `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.025,1.025,1.025)`;
+    });
+
+    document.addEventListener("pointerout", event => {
+      const card = event.target.closest(".movie-card");
+
+      if (!card) return;
+
+      if (event.relatedTarget && card.contains(event.relatedTarget)) {
+        return;
+      }
+
+      card.style.transform = "";
+    });
+  }
+
+  // Gentle hero background parallax
+  let ticking = false;
+
+  function updateHeroParallax() {
     const hero = document.querySelector("#hero");
-    const content = hero?.querySelector(".hero-content");
-    const bg = hero?.querySelector(".hero-bg");
-    if (!hero || !content) return;
+    const heroBackground = document.querySelector(".hero-bg");
 
-    gsap.killTweensOf(content.children);
-    gsap.fromTo(
-      content.children,
-      { autoAlpha: 0, y: 26 },
-      { autoAlpha: 1, y: 0, duration: 0.72, stagger: 0.09, ease: "power3.out", overwrite: true }
-    );
-
-    if (bg && hasScrollTrigger) {
-      gsap.killTweensOf(bg);
-      gsap.to(bg, {
-        yPercent: 12,
-        ease: "none",
-        scrollTrigger: {
-          trigger: hero,
-          start: "top top",
-          end: "bottom top",
-          scrub: 0.7,
-          invalidateOnRefresh: true
-        }
-      });
+    if (!hero || !heroBackground) {
+      ticking = false;
+      return;
     }
-  }
 
-  function animateMovieCards(scope = document) {
-    const cards = [];
-    if (scope.matches?.(".movie-card")) cards.push(scope);
-    scope.querySelectorAll?.(".movie-card").forEach(card => cards.push(card));
+    const rect = hero.getBoundingClientRect();
 
-    cards.forEach((card, index) => {
-      if (seen.has(card)) return;
-      reveal(card, {
-        y: 34,
-        duration: 0.72,
-        delay: (index % 6) * 0.055,
-        start: "top 92%",
-        from: { scale: 0.975 }
-      });
-    });
-  }
+    if (rect.bottom > 0 && rect.top < window.innerHeight) {
+      const offset = Math.max(
+        -35,
+        Math.min(35, rect.top * -0.08)
+      );
 
-  function scan(scope = document) {
-    const selectors = [
-      ".section-heading",
-      ".search-area",
-      ".filter-row",
-      ".sort-row",
-      ".content-section",
-      ".footer",
-      ".social-footer"
-    ].join(",");
-
-    if (scope.matches?.(selectors)) reveal(scope);
-    scope.querySelectorAll?.(selectors).forEach(el => reveal(el));
-    animateMovieCards(scope);
-    animateHero();
-    if (hasScrollTrigger) ScrollTrigger.refresh();
-  }
-
-  // Animate the first page render.
-  scan(document);
-
-  // The app replaces #sections and #hero as users navigate/search.
-  // Observe those updates so newly-rendered cards and hero content animate too.
-  const mutationObserver = new MutationObserver(records => {
-    let changed = false;
-    records.forEach(record => {
-      if (record.type === "childList") {
-        record.addedNodes.forEach(node => {
-          if (node.nodeType === 1) {
-            scan(node);
-            changed = true;
-          }
-        });
-      }
-    });
-    if (changed && hasScrollTrigger) {
-      requestAnimationFrame(() => ScrollTrigger.refresh());
+      heroBackground.style.transform =
+        `translate3d(0, ${offset}px, 0) scale(1.05)`;
     }
-  });
 
-  const hero = document.querySelector("#hero");
-  const sections = document.querySelector("#sections");
-  if (hero) mutationObserver.observe(hero, { childList: true, subtree: true });
-  if (sections) mutationObserver.observe(sections, { childList: true, subtree: true });
-
-  // Count-up effect for the existing watchlist badge, without changing its value.
-  const countBadge = document.querySelector("#watchlistCount");
-  let displayedCount = 0;
-  if (countBadge) {
-    const animateCount = () => {
-      const target = Number.parseInt(countBadge.textContent, 10) || 0;
-      gsap.killTweensOf({ value: displayedCount });
-      const counter = { value: displayedCount };
-      gsap.to(counter, {
-        value: target,
-        duration: 0.55,
-        ease: "power2.out",
-        onUpdate: () => { countBadge.textContent = String(Math.round(counter.value)); }
-      });
-      displayedCount = target;
-      countBadge.classList.remove("cinemora-counter-pop");
-      void countBadge.offsetWidth;
-      countBadge.classList.add("cinemora-counter-pop");
-    };
-
-    const countObserver = new MutationObserver(animateCount);
-    countObserver.observe(countBadge, { childList: true, characterData: true, subtree: true });
-    animateCount();
+    ticking = false;
   }
 
-  // Re-run the hero entrance when the app swaps featured titles every few seconds.
-  // The observer above catches its new child nodes; this also refreshes scroll geometry.
-  window.addEventListener("load", () => {
-    scan(document);
-    if (hasScrollTrigger) ScrollTrigger.refresh();
-  }, { once: true });
+  window.addEventListener("scroll", () => {
+    if (!ticking) {
+      window.requestAnimationFrame(updateHeroParallax);
+      ticking = true;
+    }
+  }, { passive: true });
 
-  // Avoid stale triggers if the browser restores the page from its back-forward cache.
-  window.addEventListener("pageshow", () => {
-    if (hasScrollTrigger) ScrollTrigger.refresh();
-  });
+  updateHeroParallax();
+
+  // Refresh after images load
+  document.addEventListener("load", event => {
+    if (event.target instanceof HTMLImageElement) {
+      updateProgress();
+    }
+  }, true);
+
+  window.addEventListener("resize", updateProgress);
+
+  console.log("CINEMORA scroll animations initialized!");
 })();
