@@ -5,221 +5,474 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <meta name="theme-color" content="#090b12">
+  <meta name="theme-color" content="#06040e">
   <meta
     name="description"
-    content="CINEMORA — cinematic movie and series discovery."
+    content="CINEMORA — futuristic neon-glass movie and TV-series discovery platform."
   >
 
   <title>CINEMORA — Discover Your Next Story</title>
 
+  <link rel="icon" type="image/png" href="assets/cinemora-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
     rel="stylesheet"
   >
 
-  <link rel="stylesheet" href="css/style.css?v=20260909-authfix2">
-  <link rel="stylesheet" href="css/scroll-animations.css?v=1">
+  <link rel="stylesheet" href="css/style.css?v=20261205-redesign">
+  <link rel="stylesheet" href="css/scroll-animations.css?v=20261205-redesign">
 </head>
 
 <body>
 
-  <!-- Background -->
-  <div class="ambient ambient-a"></div>
-  <div class="ambient ambient-b"></div>
-  <div class="noise"></div>
+  <!-- Ambient Neon Backdrop -->
+  <div class="ambient ambient-a" aria-hidden="true"></div>
+  <div class="ambient ambient-b" aria-hidden="true"></div>
+  <div class="ambient ambient-c" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="noise" aria-hidden="true"></div>
 
 
   <!-- =========================
-       HEADER
+       FLOATING LEFT SIDEBAR
+       (Outside header & transformed containers)
        ========================= -->
 
-  <header class="site-header">
+  <aside class="app-sidebar" id="appSidebar" aria-label="Primary navigation">
 
-    <a class="brand" href="#" data-nav="home">
-      <span class="brand-mark">C</span>
-      <span>CINEMORA</span>
-    </a>
+    <div class="sidebar-top">
+      <a class="sidebar-brand" href="#" data-nav="home" aria-label="CINEMORA Home">
+        <span class="sidebar-logo">C</span>
+        <span class="sidebar-brand-text">
+          <span class="sidebar-label sidebar-title">CINEMORA</span>
+          <span class="sidebar-label sidebar-sub">STREAMING OS</span>
+        </span>
+      </a>
 
-
-    <nav class="desktop-nav">
-
-      <button class="nav-link active" data-nav="home">
-        Home
+      <button
+        type="button"
+        class="sidebar-toggle"
+        id="sidebarToggle"
+        aria-label="Expand or collapse sidebar"
+        aria-expanded="false"
+        title="Toggle sidebar"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 18l6-6-6-6" />
+        </svg>
       </button>
-
-      <button class="nav-link" data-nav="movies">
-        Movies
-      </button>
-
-      <button class="nav-link" data-nav="series">
-        Series
-      </button>
-
-      <button class="nav-link" data-nav="genres">
-        Genres
-      </button>
-
-      <button class="nav-link" data-nav="trending">
-        Trending
-      </button>
-
-    </nav>
-
-
-    <div class="header-actions">
-
-      <button class="icon-btn" id="searchToggle">
-        ⌕
-      </button>
-
-      <button class="icon-btn" id="watchlistBtn">
-        ♡
-        <span class="count-badge" id="watchlistCount">0</span>
-      </button>
-
-      <button class="icon-btn" id="settingsBtn">
-        ⚙
-      </button>
-
-      <button class="avatar-btn" id="profileBtn">
-        A
-      </button>
-
-      <button class="icon-btn mobile-only" id="menuToggle">
-        ☰
-      </button>
-
     </div>
 
- 
-<!-- CINEMORA FLOATING GLASS SIDEBAR -->
-<aside class="app-sidebar" id="appSidebar">
+    <div class="sidebar-scroll">
+      <div class="sidebar-caption">DISCOVER</div>
 
-  <div class="sidebar-brand">
-    <span class="sidebar-logo">C</span>
-    <span class="sidebar-label">CINEMORA</span>
-  </div>
+      <nav class="sidebar-navigation" aria-label="Catalog views">
+        <button type="button" class="sidebar-link active" data-nav="home" data-tooltip="Home">
+          <span class="sidebar-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 10.5L12 3l9 7.5" />
+              <path d="M5 9.5V20a1 1 0 0 0 1 1h4.5v-5.5h3V21H18a1 1 0 0 0 1-1V9.5" />
+            </svg>
+          </span>
+          <span class="sidebar-label">Home</span>
+        </button>
 
-  <div class="sidebar-caption">DISCOVER</div>
+        <button type="button" class="sidebar-link" data-nav="movies" data-tooltip="Movies">
+          <span class="sidebar-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2.5" y="4" width="19" height="16" rx="2.5" />
+              <path d="M7 4v16M17 4v16M2.5 9.5h4.5M2.5 14.5h4.5M17 9.5h4.5M17 14.5h4.5" />
+            </svg>
+          </span>
+          <span class="sidebar-label">Movies</span>
+        </button>
 
-  <nav class="sidebar-navigation">
-    <button class="sidebar-link active" data-nav="home">
-      <span class="sidebar-icon">⌂</span>
-      <span class="sidebar-label">Home</span>
+        <button type="button" class="sidebar-link" data-nav="series" data-tooltip="TV Series">
+          <span class="sidebar-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2.5" y="6" width="19" height="13" rx="2.5" />
+              <path d="M8 21h8M9 3l3 3 3-3" />
+            </svg>
+          </span>
+          <span class="sidebar-label">TV Series</span>
+        </button>
+
+        <button type="button" class="sidebar-link" data-nav="genres" data-tooltip="Genres">
+          <span class="sidebar-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7.5" height="7.5" rx="2" />
+              <rect x="13.5" y="3" width="7.5" height="7.5" rx="2" />
+              <rect x="3" y="13.5" width="7.5" height="7.5" rx="2" />
+              <rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2" />
+            </svg>
+          </span>
+          <span class="sidebar-label">Genres</span>
+        </button>
+
+        <button type="button" class="sidebar-link" data-nav="trending" data-tooltip="Trending">
+          <span class="sidebar-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M13 2L4.5 13h6.5l-1 9L19.5 11H13l0-9z" />
+            </svg>
+          </span>
+          <span class="sidebar-label">Trending</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-divider" aria-hidden="true"></div>
+      <div class="sidebar-caption">YOUR SPACE</div>
+
+      <nav class="sidebar-navigation" aria-label="Personal space">
+        <button type="button" class="sidebar-link" id="sidebarWatchlist" data-tooltip="My Watchlist">
+          <span class="sidebar-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+            </svg>
+          </span>
+          <span class="sidebar-label">My Watchlist</span>
+          <span class="sidebar-badge" id="sidebarWatchlistBadge">0</span>
+        </button>
+
+        <button type="button" class="sidebar-link" id="sidebarSearch" data-tooltip="Search">
+          <span class="sidebar-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20l-3.5-3.5" />
+            </svg>
+          </span>
+          <span class="sidebar-label">Search</span>
+        </button>
+
+        <button type="button" class="sidebar-link" id="sidebarSettings" data-tooltip="Settings">
+          <span class="sidebar-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.4 1.09H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+          </span>
+          <span class="sidebar-label">Settings</span>
+        </button>
+      </nav>
+    </div>
+
+    <div class="sidebar-bottom">
+      <button type="button" class="sidebar-profile-btn" id="sidebarProfile" title="Account">
+        <span class="sidebar-avatar" id="sidebarAvatar">A</span>
+        <span class="sidebar-profile-meta">
+          <span class="sidebar-label sidebar-profile-name" id="sidebarProfileName">Guest Explorer</span>
+          <span class="sidebar-label sidebar-profile-sub" id="sidebarProfileSub">Sign in to sync</span>
+        </span>
+        <span class="sidebar-status" aria-hidden="true"></span>
+      </button>
+    </div>
+
+  </aside>
+
+
+  <!-- =========================
+       APP FRAME (Desktop/Tablet offset beside sidebar)
+       ========================= -->
+
+  <div class="app-frame" id="appFrame">
+
+    <!-- HEADER -->
+    <header class="site-header glass-panel">
+
+      <div class="header-left">
+        <a class="brand" href="#" data-nav="home">
+          <span class="brand-mark">C</span>
+          <span class="brand-text">CINEMORA</span>
+        </a>
+
+        <span class="header-pill" id="headerSectionLabel">Discover</span>
+      </div>
+
+      <nav class="desktop-nav" aria-label="Secondary quick links">
+        <button type="button" class="nav-link active" data-nav="home">Home</button>
+        <button type="button" class="nav-link" data-nav="movies">Movies</button>
+        <button type="button" class="nav-link" data-nav="series">Series</button>
+        <button type="button" class="nav-link" data-nav="genres">Genres</button>
+        <button type="button" class="nav-link" data-nav="trending">Trending</button>
+      </nav>
+
+      <div class="header-actions">
+
+        <button type="button" class="search-trigger-btn" id="searchToggle" aria-label="Focus search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-3.5-3.5" />
+          </svg>
+          <span class="search-trigger-text">Search titles...</span>
+          <kbd class="kbd-hint">/</kbd>
+        </button>
+
+        <button type="button" class="icon-btn" id="watchlistBtn" aria-label="Open Watchlist" title="Watchlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+          </svg>
+          <span class="count-badge" id="watchlistCount">0</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="settingsBtn" aria-label="Open Settings" title="Settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.4 1.09H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+        </button>
+
+        <button type="button" class="avatar-btn" id="profileBtn" aria-label="Account" title="Login / Sign Up">
+          A
+        </button>
+
+        <button type="button" class="icon-btn mobile-only" id="menuToggle" aria-label="Open mobile menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+
+      </div>
+
+    </header>
+
+
+    <!-- MAIN -->
+    <main>
+
+      <!-- Hero -->
+      <section class="hero" id="hero" aria-label="Featured title">
+        <div class="hero-skeleton">
+          <div class="hero-content">
+            <p class="eyebrow">CINEMORA FEATURED</p>
+            <h1>Loading Spotlight…</h1>
+            <p class="hero-desc">Connecting to TMDB for trending cinema and series.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Search -->
+      <section class="search-area" id="searchArea" aria-label="Search catalog">
+
+        <div class="search-box glass-panel">
+          <span class="search-glyph" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20l-3.5-3.5" />
+            </svg>
+          </span>
+
+          <input
+            id="searchInput"
+            type="search"
+            autocomplete="off"
+            placeholder="Search movies, TV series, genres or release years..."
+            aria-label="Search movies, series, genres or years"
+          >
+
+          <button
+            type="button"
+            id="clearSearch"
+            class="clear-search"
+            aria-label="Clear search"
+            title="Clear search"
+          >
+            ×
+          </button>
+        </div>
+
+        <div
+          id="suggestions"
+          class="suggestions glass-panel hidden"
+          role="listbox"
+          aria-label="Search suggestions"
+        ></div>
+
+      </section>
+
+      <!-- Content -->
+      <section class="content-shell">
+
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">CURATED FOR YOU</p>
+            <h2 id="pageTitle">Trending Now</h2>
+          </div>
+
+          <div class="section-heading-actions">
+            <button
+              type="button"
+              class="ghost-btn"
+              id="surpriseBtn"
+            >
+              <span aria-hidden="true">✦</span> Surprise Me
+            </button>
+          </div>
+        </div>
+
+        <!-- Filters & Sort Toolbar -->
+        <div class="controls-bar">
+          <div
+            class="filter-row"
+            id="filterRow"
+            role="tablist"
+            aria-label="Filter by category or genre"
+          ></div>
+
+          <div
+            class="sort-row hidden"
+            id="sortRow"
+          >
+            <label for="sortSelect">Sort by</label>
+            <select id="sortSelect">
+              <option value="popularity">Popularity</option>
+              <option value="rating">Top Rated</option>
+              <option value="newest">Newest</option>
+              <option value="oldest">Oldest</option>
+              <option value="az">A–Z</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Dynamic movie/series sections -->
+        <div id="sections"></div>
+
+      </section>
+
+    </main>
+
+
+    <!-- MAIN FOOTER -->
+    <footer class="footer glass-panel">
+      <div class="footer-brand-col">
+        <span class="brand-small">CINEMORA</span>
+        <p>Premium neon-glass discovery for stories worth watching.</p>
+      </div>
+
+      <div class="footer-note">
+        Movie and TV metadata powered by TMDB.
+        No video files are hosted here.
+      </div>
+    </footer>
+
+
+    <!-- SOCIAL FOOTER -->
+    <footer class="social-footer">
+      <p>Support &amp; Follow Us</p>
+
+      <div class="social-links">
+        <a
+          href="https://www.instagram.com/xiakashix/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Instagram
+        </a>
+
+        <a
+          href="https://www.youtube.com/@ANIME.COOLii"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          YouTube
+        </a>
+      </div>
+
+      <p class="copyright">
+        © 2026 Cinemora. All rights reserved.
+      </p>
+    </footer>
+
+  </div><!-- /.app-frame -->
+
+
+  <!-- =========================
+       MOBILE NAVIGATION
+       ========================= -->
+
+  <nav class="mobile-bottom-nav glass-panel" id="mobileBottomNav" aria-label="Mobile navigation">
+    <button type="button" class="mobile-nav-item active" data-nav="home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 10.5L12 3l9 7.5" />
+        <path d="M5 9.5V20a1 1 0 0 0 1 1h4.5v-5.5h3V21H18a1 1 0 0 0 1-1V9.5" />
+      </svg>
+      <span>Home</span>
     </button>
 
-    <button class="sidebar-link" data-nav="movies">
-      <span class="sidebar-icon">▣</span>
-      <span class="sidebar-label">Movies</span>
+    <button type="button" class="mobile-nav-item" data-nav="movies">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="2.5" y="4" width="19" height="16" rx="2.5" />
+        <path d="M7 4v16M17 4v16" />
+      </svg>
+      <span>Movies</span>
     </button>
 
-    <button class="sidebar-link" data-nav="series">
-      <span class="sidebar-icon">▤</span>
-      <span class="sidebar-label">Series</span>
+    <button type="button" class="mobile-nav-item" data-nav="series">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="2.5" y="6" width="19" height="13" rx="2.5" />
+        <path d="M8 21h8" />
+      </svg>
+      <span>Series</span>
     </button>
 
-    <button class="sidebar-link" data-nav="genres">
-      <span class="sidebar-icon">◈</span>
-      <span class="sidebar-label">Genres</span>
+    <button type="button" class="mobile-nav-item" id="mobileNavSearch">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7" />
+        <path d="M20 20l-3.5-3.5" />
+      </svg>
+      <span>Search</span>
     </button>
 
-    <button class="sidebar-link" data-nav="trending">
-      <span class="sidebar-icon">↗</span>
-      <span class="sidebar-label">Trending</span>
+    <button type="button" class="mobile-nav-item" id="mobileNavWatchlist">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+      </svg>
+      <span>Saved</span>
     </button>
   </nav>
 
-  <div class="sidebar-caption">YOUR SPACE</div>
-
-  <nav class="sidebar-navigation">
-    <button class="sidebar-link" id="sidebarWatchlist">
-      <span class="sidebar-icon">♡</span>
-      <span class="sidebar-label">My Watchlist</span>
-    </button>
-
-    <button class="sidebar-link" id="sidebarSearch">
-      <span class="sidebar-icon">⌕</span>
-      <span class="sidebar-label">Search</span>
-    </button>
-
-    <button class="sidebar-link" id="sidebarSettings">
-      <span class="sidebar-icon">⚙</span>
-      <span class="sidebar-label">Settings</span>
-    </button>
-  </nav>
-
-  <div class="sidebar-bottom">
-    <div class="sidebar-status"></div>
-    <span class="sidebar-label">YOUR CINEMATIC WORLD</span>
+  <div class="mobile-menu glass-panel" id="mobileMenu" aria-label="More mobile navigation">
+    <button type="button" data-nav="home">Home</button>
+    <button type="button" data-nav="movies">Movies</button>
+    <button type="button" data-nav="series">TV Series</button>
+    <button type="button" data-nav="genres">Genres</button>
+    <button type="button" data-nav="trending">Trending</button>
+    <button type="button" id="mobileWatchlist">My Watchlist</button>
+    <button type="button" id="mobileSettings">Settings</button>
   </div>
-
-</aside>
-
-  </header>
 
 
   <!-- =========================
        AUTH MODAL
-       IMPORTANT:
-       OUTSIDE HEADER
        ========================= -->
 
-  <div class="modal-backdrop hidden" id="authBackdrop">
-
+  <div class="modal-backdrop hidden" id="authBackdrop" role="dialog" aria-modal="true" aria-labelledby="authTitle">
     <section class="modal glass-panel auth-modal">
 
-      <button class="modal-close" id="authClose">
+      <button type="button" class="modal-close" id="authClose" aria-label="Close login modal">
         ×
       </button>
 
-
       <div class="auth-header">
-
-        <p class="eyebrow">
-          WELCOME TO CINEMORA
-        </p>
-
-        <h2 id="authTitle">
-          Login
-        </h2>
-
-        <p id="authSubtitle">
-          Continue your cinematic journey.
-        </p>
-
+        <p class="eyebrow">WELCOME TO CINEMORA</p>
+        <h2 id="authTitle">Login</h2>
+        <p id="authSubtitle">Continue your cinematic journey.</p>
       </div>
 
-
       <form id="authForm">
-
-        <!-- Username -->
         <div class="auth-field signup-only hidden">
-
-          <label for="authName">
-            Username
-          </label>
-
+          <label for="authName">Username</label>
           <input
             id="authName"
             type="text"
             placeholder="Enter your username"
             autocomplete="name"
           >
-
         </div>
 
-
-        <!-- Email -->
         <div class="auth-field">
-
-          <label for="authEmail">
-            Email
-          </label>
-
+          <label for="authEmail">Email</label>
           <input
             id="authEmail"
             type="email"
@@ -227,17 +480,10 @@
             autocomplete="email"
             required
           >
-
         </div>
 
-
-        <!-- Password -->
         <div class="auth-field">
-
-          <label for="authPassword">
-            Password
-          </label>
-
+          <label for="authPassword">Password</label>
           <input
             id="authPassword"
             type="password"
@@ -245,345 +491,58 @@
             autocomplete="current-password"
             required
           >
-
         </div>
 
-
-        <!-- Submit -->
-        <button
-          type="submit"
-          class="primary-btn"
-          id="authSubmit"
-        >
+        <button type="submit" class="primary-btn" id="authSubmit">
           Login
         </button>
-
       </form>
 
-
-      <!-- Login / Signup switch -->
       <p class="auth-switch">
-
-        <span id="authSwitchText">
-          Don't have an account?
-        </span>
-
-        <button
-          type="button"
-          id="authSwitch"
-        >
-          Sign Up
-        </button>
-
+        <span id="authSwitchText">Don't have an account?</span>
+        <button type="button" id="authSwitch">Sign Up</button>
       </p>
 
-
-      <!-- Auth message -->
-      <p
-        class="auth-message"
-        id="authMessage"
-      ></p>
+      <p class="auth-message" id="authMessage" role="status"></p>
 
     </section>
-
   </div>
-
-
-  <!-- =========================
-       MOBILE MENU
-       ========================= -->
-
-  <div
-    class="mobile-menu glass-panel"
-    id="mobileMenu"
-  >
-
-    <button data-nav="home">
-      Home
-    </button>
-
-    <button data-nav="movies">
-      Movies
-    </button>
-
-    <button data-nav="series">
-      Series
-    </button>
-
-    <button data-nav="genres">
-      Genres
-    </button>
-
-    <button data-nav="trending">
-      Trending
-    </button>
-
-    <button id="mobileWatchlist">
-      Watchlist
-    </button>
-
-  </div>
-
-
-  <!-- =========================
-       MAIN
-       ========================= -->
-
-  <main>
-
-    <!-- Hero -->
-    <section
-      class="hero"
-      id="hero"
-    ></section>
-
-
-    <!-- Search -->
-    <section
-      class="search-area"
-      id="searchArea"
-    >
-
-      <div class="search-box glass-panel">
-
-        <span>⌕</span>
-
-        <input
-          id="searchInput"
-          type="search"
-          autocomplete="off"
-          placeholder="Search movies, series, genres or years..."
-        >
-
-        <button
-          id="clearSearch"
-          class="clear-search"
-        >
-          ×
-        </button>
-
-      </div>
-
-
-      <div
-        id="suggestions"
-        class="suggestions glass-panel hidden"
-      ></div>
-
-    </section>
-
-
-    <!-- Content -->
-    <section class="content-shell">
-
-      <div class="section-heading">
-
-        <div>
-
-          <p class="eyebrow">
-            CURATED FOR YOU
-          </p>
-
-          <h2 id="pageTitle">
-            Trending Now
-          </h2>
-
-        </div>
-
-
-        <button
-          class="ghost-btn"
-          id="surpriseBtn"
-        >
-          🎲 Surprise Me
-        </button>
-
-      </div>
-
-
-      <!-- Filters -->
-      <div
-        class="filter-row"
-        id="filterRow"
-      ></div>
-
-
-      <!-- Sort -->
-      <div
-        class="sort-row hidden"
-        id="sortRow"
-      >
-
-        <label>
-          Sort
-        </label>
-
-        <select id="sortSelect">
-
-          <option value="popularity">
-            Popularity
-          </option>
-
-          <option value="rating">
-            Rating
-          </option>
-
-          <option value="newest">
-            Newest
-          </option>
-
-          <option value="oldest">
-            Oldest
-          </option>
-
-          <option value="az">
-            A-Z
-          </option>
-
-        </select>
-
-      </div>
-
-
-      <!-- Dynamic movie/series sections -->
-      <div id="sections"></div>
-
-    </section>
-
-  </main>
-
-
-  <!-- =========================
-       MAIN FOOTER
-       ========================= -->
-
-  <footer class="footer">
-
-    <div>
-
-      <span class="brand-small">
-        CINEMORA
-      </span>
-
-      <p>
-        Premium discovery for stories worth watching.
-      </p>
-
-    </div>
-
-
-    <div class="footer-note">
-      Movie and TV metadata powered by TMDB.
-      No video files are hosted here.
-    </div>
-
-  </footer>
-
-
-  <!-- =========================
-       SOCIAL FOOTER
-       ========================= -->
-
-  <footer class="social-footer">
-
-    <p>
-      ❤️ Support & Follow Us
-    </p>
-
-
-    <div class="social-links">
-
-      <a
-        href="https://www.instagram.com/xiakashix/"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        📸 Instagram
-      </a>
-
-
-      <a
-        href="https://www.youtube.com/@ANIME.COOLii"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        ▶️ YouTube
-      </a>
-
-    </div>
-
-
-    <p class="copyright">
-      © 2026 Cinemora. All rights reserved.
-    </p>
-
-  </footer>
 
 
   <!-- =========================
        DETAILS MODAL
        ========================= -->
 
-  <div
-    class="modal-backdrop hidden"
-    id="modalBackdrop"
-  >
-
-    <section
-      class="modal glass-panel"
-      id="modal"
-    >
-
-      <button
-        class="modal-close"
-        id="modalClose"
-      >
+  <div class="modal-backdrop hidden" id="modalBackdrop" role="dialog" aria-modal="true" aria-label="Title details">
+    <section class="modal glass-panel detail-modal" id="modal">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Close details modal">
         ×
       </button>
-
       <div id="modalContent"></div>
-
     </section>
-
   </div>
 
 
   <!-- =========================
-       DRAWER
+       DRAWER (Watchlist / Settings / Profile)
        ========================= -->
 
-  <aside
-    class="drawer glass-panel"
-    id="drawer"
-  >
-
-    <button
-      class="modal-close"
-      id="drawerClose"
-    >
+  <div class="drawer-backdrop hidden" id="drawerBackdrop" aria-hidden="true"></div>
+  <aside class="drawer glass-panel" id="drawer" aria-label="Side drawer">
+    <button type="button" class="modal-close" id="drawerClose" aria-label="Close drawer">
       ×
     </button>
-
     <div id="drawerContent"></div>
-
   </aside>
 
 
   <!-- =========================
-       TOAST
+       TOAST & BACK TO TOP
        ========================= -->
 
-  <div
-    class="toast-stack"
-    id="toastStack"
-  ></div>
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
 
-
-  <!-- Back to top -->
-  <button
-    class="back-top"
-    id="backTop"
-  >
+  <button type="button" class="back-top" id="backTop" aria-label="Back to top" title="Back to top">
     ↑
   </button>
 
@@ -593,11 +552,10 @@
        ========================= -->
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-  <script src="js/script.js"></script>
+  <script src="js/script.js?v=20261205-redesign"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js" defer></script>
-  <script src="js/scroll-animations.js" defer></script>
+  <script src="js/scroll-animations.js?v=20261205-redesign" defer></script>
 
 </body>
 
