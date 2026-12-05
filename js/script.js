@@ -620,6 +620,9 @@ function bindNavigation() {
 }
 
 function bindUI() {
+  $("#sidebarWatchlist").onclick = openWatchlist;
+$("#sidebarSearch").onclick = () => $("#searchToggle").click();
+$("#sidebarSettings").onclick = openSettings;
   bindNavigation();
 
   $("#searchToggle").onclick = () => {
