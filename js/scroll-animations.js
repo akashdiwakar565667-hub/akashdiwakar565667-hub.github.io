@@ -114,16 +114,21 @@
       )
     : null;
 
+  let dynamicTriggers = [];
+
   function animateDynamicContent() {
     const sections = document.querySelectorAll(".content-section");
     const cards = document.querySelectorAll(".movie-card:not([data-animated])");
 
     if (hasGSAP && hasScrollTrigger) {
+      dynamicTriggers.forEach(t => t.kill());
+      dynamicTriggers = [];
+
       sections.forEach(sec => {
         if (sec.dataset.animated) return;
         sec.dataset.animated = "1";
 
-        window.gsap.from(sec.querySelector(".section-title") || sec, {
+        const tween = window.gsap.from(sec.querySelector(".section-title") || sec, {
           y: 18,
           opacity: 0,
           duration: 0.55,
@@ -135,6 +140,7 @@
             once: true
           }
         });
+        if (tween.scrollTrigger) dynamicTriggers.push(tween.scrollTrigger);
       });
 
       if (cards.length) {
@@ -142,24 +148,27 @@
           c.dataset.animated = "1";
         });
 
-        window.ScrollTrigger.batch(cards, {
+        const batchTriggers = window.ScrollTrigger.batch(cards, {
           start: "top 92%",
           once: true,
           onEnter: batch => {
             window.gsap.fromTo(
               batch,
-              { y: 22, opacity: 0 },
+              { y: 20, opacity: 0 },
               {
                 y: 0,
                 opacity: 1,
-                duration: 0.55,
-                stagger: 0.045,
+                duration: 0.5,
+                stagger: 0.04,
                 ease: "power3.out",
                 clearProps: "transform,opacity"
               }
             );
           }
         });
+        if (Array.isArray(batchTriggers)) {
+          dynamicTriggers.push(...batchTriggers);
+        }
       }
 
       window.ScrollTrigger.refresh();

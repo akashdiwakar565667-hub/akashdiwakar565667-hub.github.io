@@ -20,6 +20,7 @@ const state = {
   all: [],
   heroItems: [],
   heroIndex: 0,
+  searchResults: [],
   catalog: new Map(),
   watchlist: read("cinemora-watchlist", []),
   watchlistItems: read("cinemora-watchlist-items", {}),
@@ -422,7 +423,7 @@ function card(item, delay = 0) {
       </div>
       <div class="card-overlay">
         <div class="card-actions">
-          <button type="button" class="mini-btn mini-watch" data-action="watch" data-id="${item.id}" data-type="${item.type}" title="Watch Now">▶ Watch</button>
+          <button type="button" class="mini-btn mini-watch" data-action="watch" data-id="${item.id}" data-type="${item.type}" data-title="${esc(item.title)}" title="Watch Now">▶ Watch</button>
           <button type="button" class="mini-btn" data-action="details" data-id="${item.id}" data-type="${item.type}" title="More Info">ⓘ</button>
           <button type="button" class="mini-btn ${saved ? "is-saved" : ""}" data-action="save" data-id="${item.id}" data-type="${item.type}" title="${saved ? "Remove from Watchlist" : "Add to Watchlist"}">${saved ? "♥" : "♡"}</button>
         </div>
@@ -458,7 +459,7 @@ function renderHero(items) {
       </div>
       <p class="hero-desc">${esc(item.description)}</p>
       <div class="hero-actions">
-        <button type="button" class="primary-btn" data-action="watch" data-id="${item.id}" data-type="${item.type}">▶ Watch Now</button>
+        <button type="button" class="primary-btn" data-action="watch" data-id="${item.id}" data-type="${item.type}" data-title="${esc(item.title)}">▶ Watch Now</button>
         <button type="button" class="secondary-btn" data-action="details" data-id="${item.id}" data-type="${item.type}">More Info</button>
         <button type="button" class="secondary-btn" data-action="save" data-id="${item.id}" data-type="${item.type}">${isSaved(item.id) ? "♥ Saved" : "♡ Watchlist"}</button>
       </div>
@@ -601,12 +602,14 @@ function renderCurrent() {
    ========================= */
 
 function openWatchUrl(title) {
-  if (!title) return;
-  window.open(
-    "https://watch.spencerdevs.xyz/search?q=" + encodeURIComponent(title),
-    "_blank",
-    "noopener,noreferrer"
-  );
+  const cleanTitle = String(title || "").trim();
+  if (!cleanTitle) return;
+  const targetUrl =
+    "https://1shows.watch/search?keyword=" + encodeURIComponent(cleanTitle);
+  const win = window.open(targetUrl, "_blank", "noopener,noreferrer");
+  if (!win) {
+    window.location.href = targetUrl;
+  }
 }
 
 async function openDetails(id, type) {
@@ -644,7 +647,7 @@ async function openDetails(id, type) {
             <p class="detail-description">${esc(normalized.description)}</p>
             <p class="detail-description"><b>Original language:</b> ${esc(normalized.language || "N/A")}</p>
             <div class="hero-actions">
-              <button type="button" class="primary-btn" data-action="watch" data-id="${numId}" data-type="${type}">▶ Watch Now</button>
+              <button type="button" class="primary-btn" data-action="watch" data-id="${numId}" data-type="${type}" data-title="${esc(normalized.title)}">▶ Watch Now</button>
               <button type="button" class="secondary-btn" data-action="save" data-id="${numId}" data-type="${type}">${isSaved(numId) ? "♥ Saved" : "♡ Watchlist"}</button>
               ${item.homepage ? `<a class="secondary-btn" href="${esc(item.homepage)}" target="_blank" rel="noopener noreferrer">Official Site</a>` : ""}
             </div>
@@ -681,32 +684,16 @@ function toggleWatchlist(id, type) {
   save("cinemora-watchlist-items", state.watchlistItems);
   updateCount();
 
-  if (state.heroItems.length) {
-    renderHero(state.heroItems);
-  }
-
-  if (!state.query) {
-    renderCurrent();
-  } else {
-    // Update visible card buttons without wiping search results
-    $$(`[data-action="save"][data-id="${numId}"]`).forEach(btn => {
-      const saved = isSaved(numId);
-      btn.classList.toggle("is-saved", saved);
-      btn.textContent = btn.classList.contains("secondary-btn")
-        ? saved
-          ? "♥ Saved"
-          : "♡ Watchlist"
-        : saved
-        ? "♥"
-        : "♡";
-    });
-  }
-
-  // Refresh open modal button if viewing details
-  const modalSave = $(`#modalContent [data-action="save"][data-id="${numId}"]`);
-  if (modalSave) {
-    modalSave.textContent = isSaved(numId) ? "♥ Saved" : "♡ Watchlist";
-  }
+  const saved = isSaved(numId);
+  $$(`[data-action="save"][data-id="${numId}"]`).forEach(btn => {
+    btn.classList.toggle("is-saved", saved);
+    if (btn.classList.contains("secondary-btn")) {
+      btn.textContent = saved ? "♥ Saved" : "♡ Watchlist";
+    } else {
+      btn.textContent = saved ? "♥" : "♡";
+      btn.title = saved ? "Remove from Watchlist" : "Add to Watchlist";
+    }
+  });
 
   // Refresh open drawer if watchlist drawer is currently shown
   if ($("#drawer")?.classList.contains("open") && $("#drawer")?.dataset.mode === "watchlist") {
@@ -745,7 +732,7 @@ function openWatchlist() {
           <h4>${esc(x.title)}</h4>
           <p>${esc(x.year)} • ${esc(x.type)} • ★ ${esc(x.rating)}</p>
           <div class="card-actions">
-            <button type="button" class="mini-btn mini-watch" data-action="watch" data-id="${x.id}" data-type="${x.type}">▶ Watch</button>
+            <button type="button" class="mini-btn mini-watch" data-action="watch" data-id="${x.id}" data-type="${x.type}" data-title="${esc(x.title)}">▶ Watch</button>
             <button type="button" class="mini-btn" data-action="details" data-id="${x.id}" data-type="${x.type}" title="Details">ⓘ</button>
             <button type="button" class="mini-btn is-saved" data-action="save" data-id="${x.id}" data-type="${x.type}" title="Remove">♥</button>
           </div>
@@ -872,22 +859,27 @@ async function searchTMDB(q) {
       .map(x => normalize(x, x.media_type === "movie" ? "Movie" : "Series"));
 
     registerItems(results);
+    state.searchResults = results;
 
-    $("#pageTitle").textContent = `Search: "${trimmed}"`;
-    $("#sortRow").classList.remove("hidden");
-    $("#filterRow").innerHTML = "";
-
-    const sorted = sortItems(results);
-    $("#sections").innerHTML = sorted.length
-      ? section(`${sorted.length} result${sorted.length === 1 ? "" : "s"}`, sorted)
-      : `<div class="empty-state glass-panel"><div class="empty-icon">⌕</div><h3>No results</h3><p>Try a different search.</p></div>`;
-
-    bindDynamic();
-    window.cinemoraAnimateDynamic?.();
+    renderSearchResults(trimmed);
   } catch (e) {
     toast("Search failed.");
     console.error(e);
   }
+}
+
+function renderSearchResults(trimmed) {
+  $("#pageTitle").textContent = `Search: "${trimmed}"`;
+  $("#sortRow").classList.remove("hidden");
+  $("#filterRow").innerHTML = "";
+
+  const sorted = sortItems(state.searchResults);
+  $("#sections").innerHTML = sorted.length
+    ? section(`${sorted.length} result${sorted.length === 1 ? "" : "s"}`, sorted)
+    : `<div class="empty-state glass-panel"><div class="empty-icon">⌕</div><h3>No results</h3><p>Try a different search.</p></div>`;
+
+  bindDynamic();
+  window.cinemoraAnimateDynamic?.();
 }
 
 function renderSuggestions(items) {
@@ -994,7 +986,13 @@ function bindDynamic() {
 
       if (action === "watch") {
         const item = findItem(id, type);
-        if (item) openWatchUrl(item.title);
+        const fallbackTitle =
+          btn.dataset.title ||
+          btn.closest(".movie-card")?.querySelector(".card-title")?.textContent ||
+          btn.closest(".drawer-card")?.querySelector("h4")?.textContent ||
+          btn.closest(".detail-text")?.querySelector("h2")?.textContent ||
+          btn.closest(".hero-content")?.querySelector("h1")?.textContent;
+        openWatchUrl(item?.title || fallbackTitle);
       } else if (action === "details") {
         openDetails(id, type);
       } else if (action === "save") {
@@ -1105,7 +1103,7 @@ function bindUI() {
   $("#sortSelect")?.addEventListener("change", e => {
     state.sort = e.target.value;
     if (state.query) {
-      searchTMDB(state.query);
+      renderSearchResults(state.query);
     } else {
       renderCurrent();
     }
