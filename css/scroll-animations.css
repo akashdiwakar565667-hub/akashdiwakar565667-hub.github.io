@@ -1,74 +1,127 @@
 /* ==========================================================
-   CINEMORA — Scroll animation enhancement
-   Additive styles only. Existing site styles remain in charge.
+   CINEMORA — Scroll Experience v2
+   Additive replacement for css/scroll-animations.css
    ========================================================== */
+
+:root {
+  --cinemora-motion-ease: cubic-bezier(.22, .75, .2, 1);
+}
 
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 86px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
+#cinemoraScrollProgress {
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: 999;
+  width: 100%;
+  height: 3px;
+  pointer-events: none;
+  transform: scaleX(0);
+  transform-origin: left center;
+  background: linear-gradient(90deg, #9a7cff 0%, #4e8dff 55%, #69d4ff 100%);
+  box-shadow: 0 0 14px rgba(126, 104, 255, .5);
+}
+
+/* GSAP owns the entrance animation, so disable the original rise animation
+   on cards to avoid CSS and JavaScript transforms competing. */
+.movie-card {
+  animation: none;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .movie-card {
-    transform-style: preserve-3d;
-    will-change: transform;
     transition:
-      transform 280ms cubic-bezier(.2,.75,.25,1),
-      filter 280ms ease;
+      transform 260ms var(--cinemora-motion-ease),
+      filter 260ms ease;
+    will-change: transform;
   }
 
   .movie-card:hover {
-    transform: translateY(-7px) rotateX(1.5deg);
+    transform: translateY(-6px) rotateX(1.5deg);
     filter: drop-shadow(0 16px 26px rgba(0, 0, 0, .24));
   }
 
   .movie-card .poster {
-    transition: transform 500ms cubic-bezier(.2,.75,.25,1);
+    transition:
+      transform 480ms var(--cinemora-motion-ease),
+      filter 480ms ease;
     backface-visibility: hidden;
   }
 
   .movie-card:hover .poster {
-    transform: scale(1.045);
+    transform: scale(1.055);
+    filter: saturate(1.1);
   }
+}
 
-  .content-section .section-title h3 {
-    text-wrap: balance;
-  }
+.hero-bg {
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+.cinemora-counter-value {
+  display: inline-block;
+  min-width: 1ch;
+  text-align: center;
+}
+
+.cinemora-counter-pop {
+  animation: cinemoraCounterPop 380ms var(--cinemora-motion-ease);
+}
+
+@keyframes cinemoraCounterPop {
+  0% { transform: scale(.82); }
+  65% { transform: scale(1.13); }
+  100% { transform: scale(1); }
+}
+
+/* CSS-only fallback used if the GSAP CDN cannot be reached. */
+.cinemora-reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 650ms var(--cinemora-motion-ease),
+    transform 650ms var(--cinemora-motion-ease);
+}
+
+.cinemora-reveal.cinemora-in-view {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 650px) {
+  #cinemoraScrollProgress { height: 2px; }
 
   .hero-bg {
-    will-change: transform;
+    will-change: auto;
   }
 
-  .cinemora-counter-pop {
-    animation: cinemoraCounterPop 420ms cubic-bezier(.2,.8,.2,1);
-  }
-
-  @keyframes cinemoraCounterPop {
-    0% { transform: scale(.82); }
-    65% { transform: scale(1.14); }
-    100% { transform: scale(1); }
+  .movie-card {
+    will-change: auto;
   }
 }
 
-/* A subtle scroll progress line; purely decorative and pointer-safe. */
-#cinemoraScrollProgress {
-  position: fixed;
-  z-index: 1000;
-  inset: 0 auto auto 0;
-  width: 0;
-  height: 3px;
-  pointer-events: none;
-  background: linear-gradient(90deg, #9a7cff, #4e8dff, #69d4ff);
-  box-shadow: 0 0 14px rgba(126, 104, 255, .55);
-  transform-origin: left center;
-}
-
-/* Respect the operating system's reduced-motion preference. */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+
+  #cinemoraScrollProgress {
+    display: none;
+  }
+
   .movie-card,
-  .movie-card .poster {
+  .movie-card .poster,
+  .hero-bg,
+  .cinemora-reveal,
+  .cinemora-reveal.cinemora-in-view {
+    animation: none !important;
     transition: none !important;
     transform: none !important;
+    opacity: 1 !important;
+    filter: none !important;
   }
 }
