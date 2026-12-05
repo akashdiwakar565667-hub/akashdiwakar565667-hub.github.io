@@ -1,73 +1,39 @@
 /* ==========================================================
-   CINEMORA — Scroll Experience v2
-   Additive replacement for css/scroll-animations.css
+   CINEMORA — Motion & Scroll Choreography
    ========================================================== */
 
 :root {
-  --cinemora-motion-ease: cubic-bezier(.22, .75, .2, 1);
+  --cinemora-motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 86px;
+  scroll-padding-top: 90px;
 }
 
 #cinemoraScrollProgress {
   position: fixed;
-  inset: 0 auto auto 0;
-  z-index: 999;
-  width: 100%;
+  top: 0;
+  left: 0;
+  right: 0;
   height: 3px;
+  z-index: 9999;
   pointer-events: none;
   transform: scaleX(0);
   transform-origin: left center;
-  background: linear-gradient(90deg, #9a7cff 0%, #4e8dff 55%, #69d4ff 100%);
-  box-shadow: 0 0 14px rgba(126, 104, 255, .5);
-}
-
-/* GSAP owns the entrance animation, so disable the original rise animation
-   on cards to avoid CSS and JavaScript transforms competing. */
-.movie-card {
-  animation: none;
-  transform-style: preserve-3d;
-  backface-visibility: hidden;
-}
-
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .movie-card {
-    transition:
-      transform 260ms var(--cinemora-motion-ease),
-      filter 260ms ease;
-    will-change: transform;
-  }
-
-  .movie-card:hover {
-    transform: translateY(-6px) rotateX(1.5deg);
-    filter: drop-shadow(0 16px 26px rgba(0, 0, 0, .24));
-  }
-
-  .movie-card .poster {
-    transition:
-      transform 480ms var(--cinemora-motion-ease),
-      filter 480ms ease;
-    backface-visibility: hidden;
-  }
-
-  .movie-card:hover .poster {
-    transform: scale(1.055);
-    filter: saturate(1.1);
-  }
+  background: linear-gradient(90deg, #a855f7 0%, #ec4899 55%, #6366f1 100%);
+  box-shadow: 0 0 16px rgba(168, 85, 247, 0.65);
 }
 
 .hero-bg {
   will-change: transform;
-  transform: translateZ(0);
 }
 
-.cinemora-counter-value {
-  display: inline-block;
-  min-width: 1ch;
-  text-align: center;
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .movie-card {
+    transition: transform 0.28s var(--cinemora-motion-ease);
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
 }
 
 .cinemora-counter-pop {
@@ -75,18 +41,18 @@ html {
 }
 
 @keyframes cinemoraCounterPop {
-  0% { transform: scale(.82); }
-  65% { transform: scale(1.13); }
+  0% { transform: scale(0.8); }
+  65% { transform: scale(1.18); }
   100% { transform: scale(1); }
 }
 
-/* CSS-only fallback used if the GSAP CDN cannot be reached. */
+/* Fallback reveal if GSAP CDN is unavailable */
 .cinemora-reveal {
   opacity: 0;
-  transform: translate3d(0, 22px, 0);
+  transform: translate3d(0, 20px, 0);
   transition:
-    opacity 650ms var(--cinemora-motion-ease),
-    transform 650ms var(--cinemora-motion-ease);
+    opacity 0.55s var(--cinemora-motion-ease),
+    transform 0.55s var(--cinemora-motion-ease);
 }
 
 .cinemora-reveal.cinemora-in-view {
@@ -95,33 +61,28 @@ html {
 }
 
 @media (max-width: 650px) {
-  #cinemoraScrollProgress { height: 2px; }
-
-  .hero-bg {
-    will-change: auto;
+  #cinemoraScrollProgress {
+    height: 2px;
   }
 
+  .hero-bg,
   .movie-card {
     will-change: auto;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-
   #cinemoraScrollProgress {
     display: none;
   }
 
-  .movie-card,
-  .movie-card .poster,
-  .hero-bg,
   .cinemora-reveal,
-  .cinemora-reveal.cinemora-in-view {
+  .cinemora-reveal.cinemora-in-view,
+  .movie-card,
+  .hero-bg {
+    opacity: 1 !important;
+    transform: none !important;
     animation: none !important;
     transition: none !important;
-    transform: none !important;
-    opacity: 1 !important;
-    filter: none !important;
   }
 }
