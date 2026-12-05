@@ -595,17 +595,26 @@ $$(".movie-card").forEach(el => {
   });
 }
 
+
 function bindNavigation() {
   $$("[data-nav]").forEach(btn => {
     btn.onclick = () => {
       state.view = btn.dataset.nav;
       state.query = "";
       state.filter = "All";
+
       $("#searchInput").value = "";
       $("#mobileMenu").classList.remove("open");
-      $$(".nav-link").forEach(x => x.classList.toggle("active", x.dataset.nav === state.view));
+
+      $$(".nav-link, .sidebar-link").forEach(x => {
+        x.classList.toggle(
+          "active",
+          x.dataset.nav === state.view
+        );
+      });
+
       renderCurrent();
-      window.scrollTo({top:0,behavior:"smooth"});
+      window.scrollTo({ top: 0, behavior: "smooth" });
     };
   });
 }
