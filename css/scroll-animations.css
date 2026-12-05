@@ -1,5 +1,5 @@
 /* ==========================================================
-   CINEMORA — Motion & Scroll Choreography
+   CINEMORA — Lightweight 60fps Motion & Scroll Styles
    ========================================================== */
 
 :root {
@@ -21,38 +21,24 @@ html {
   transform: scaleX(0);
   transform-origin: left center;
   background: linear-gradient(90deg, #a855f7 0%, #ec4899 55%, #6366f1 100%);
-  box-shadow: 0 0 16px rgba(168, 85, 247, 0.65);
-}
-
-.hero-bg {
-  will-change: transform;
-}
-
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .movie-card {
-    transition: transform 0.28s var(--cinemora-motion-ease);
-    transform-style: preserve-3d;
-    will-change: transform;
-  }
 }
 
 .cinemora-counter-pop {
-  animation: cinemoraCounterPop 380ms var(--cinemora-motion-ease);
+  animation: cinemoraCounterPop 340ms var(--cinemora-motion-ease);
 }
 
 @keyframes cinemoraCounterPop {
-  0% { transform: scale(0.8); }
-  65% { transform: scale(1.18); }
+  0% { transform: scale(0.84); }
+  65% { transform: scale(1.15); }
   100% { transform: scale(1); }
 }
 
-/* Fallback reveal if GSAP CDN is unavailable */
 .cinemora-reveal {
   opacity: 0;
-  transform: translate3d(0, 20px, 0);
+  transform: translate3d(0, 16px, 0);
   transition:
-    opacity 0.55s var(--cinemora-motion-ease),
-    transform 0.55s var(--cinemora-motion-ease);
+    opacity 0.45s var(--cinemora-motion-ease),
+    transform 0.45s var(--cinemora-motion-ease);
 }
 
 .cinemora-reveal.cinemora-in-view {
@@ -63,11 +49,6 @@ html {
 @media (max-width: 650px) {
   #cinemoraScrollProgress {
     height: 2px;
-  }
-
-  .hero-bg,
-  .movie-card {
-    will-change: auto;
   }
 }
 
